@@ -136,6 +136,13 @@ section { position: relative; }
 .wa-in textarea { flex: 1; resize: none; border: 0; outline: 0; border-radius: 20px; padding: 9px 14px; background: #2a3942; font-size: 0.82rem; max-height: 90px; }
 .wa-in button { width: 38px; height: 38px; border-radius: 50%; background: #25d366; color: #fff; flex: none; }
 
+/* ---------- versículo (dentro do cartão do hero) ---------- */
+.hero-card small { margin-bottom: 8px; }
+.versiculo { margin: 4px 0 12px; padding-top: 10px; border-top: 1px solid var(--line); min-height: 6.4em; opacity: 0; transition: opacity 0.5s ease; }
+.versiculo.on { opacity: 1; }
+.versiculo p { font-family: var(--display); font-size: 0.82rem; line-height: 1.45; }
+.versiculo cite { display: block; margin-top: 6px; font-style: normal; font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+
 /* ---------- hero chips ---------- */
 .hero-chips { position: absolute; right: 40px; top: 76px; display: flex; gap: 6px; z-index: 2; }
 .hero-chips a { padding: 7px 14px; border-radius: 999px; font-size: 0.75rem; color: var(--fg); background: var(--glass); border: 1px solid var(--line); backdrop-filter: blur(12px); }
@@ -162,7 +169,7 @@ section { position: relative; }
   .amb-top { right: 16px; top: 70px; }
   .amb-cap { left: 18px; bottom: 28px; }
   .hero-card { left: 16px; right: 88px; width: auto; bottom: 24px; }
-  .wordmark { bottom: 210px; }
+  .wordmark { bottom: 300px; }
   .processo { padding: 90px 18px; }
   .passos { gap: 28px; }
   .sobre { grid-template-columns: 1fr; gap: 40px; padding: 100px 18px 20px; }
@@ -179,7 +186,7 @@ section { position: relative; }
   .hero-chips a { padding: 6px 11px; }
   .amb-top button { padding: 6px 12px; }
   .hero-card { right: 16px; bottom: 90px; }
-  .wordmark { bottom: 270px; }
+  .wordmark { bottom: 380px; }
   .agendar-form { padding: 16px; }
   .chips button { min-width: 46px; padding: 8px 10px; }
   .footer-line { flex-direction: column; gap: 8px; }
@@ -189,4 +196,4 @@ section { position: relative; }
   .wa-in textarea { font-size: 16px; } /* evita zoom automático do iOS ao focar */
   .agendar-form input, .agendar-form select { font-size: 16px; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .versiculo { transition: none; } }

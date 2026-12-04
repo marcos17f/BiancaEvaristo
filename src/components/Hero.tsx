@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { waLink } from "@/lib/contact"
+import Versiculo from "@/components/Versiculo"
 
 export default function Hero() {
   const root = useRef<HTMLElement>(null)
@@ -49,6 +50,7 @@ export default function Hero() {
         <span className="kicker">Imóveis · Goiânia</span>
         <strong>Bianca Evaristo</strong>
         <small>Especialista em negócios imobiliários</small>
+        <Versiculo />
         <a className="btn-pill dark" href={waLink("Olá, Bianca! Vi o seu site e quero encontrar um imóvel.")} target="_blank" rel="noopener noreferrer">
           Falar no WhatsApp <i aria-hidden="true">↗</i>
         </a>
