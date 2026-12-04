@@ -1,0 +1,10 @@
+_raw/
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
+# ferramentas locais
+.claude/
+.specify/
+dev.log
