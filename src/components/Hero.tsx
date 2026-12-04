@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { waLink } from "@/lib/contact"
@@ -9,6 +9,16 @@ import Versiculo from "@/components/Versiculo"
 export default function Hero() {
   const root = useRef<HTMLElement>(null)
   const word = useRef<HTMLHeadingElement>(null)
+  // Desktop (tela deitada) usa o vídeo horizontal; celular em pé usa o vertical.
+  const [land, setLand] = useState(true)
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-aspect-ratio: 1/1)")
+    const set = () => setLand(!mq.matches)
+    set()
+    mq.addEventListener("change", set)
+    return () => mq.removeEventListener("change", set)
+  }, [])
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger)
@@ -26,7 +36,7 @@ export default function Hero() {
   return (
     <section id="inicio" className="hero" ref={root}>
       <div className="hero-bg" />
-      <video className="hero-video" src="/media/hero-v2.mp4" poster="/media/hero-v2.jpg" autoPlay muted loop playsInline preload="auto" />
+      <video key={land ? "land" : "port"} className="hero-video" src={land ? "/media/hero-land.mp4" : "/media/hero-v2.mp4"} poster={land ? "/media/hero-land.jpg" : "/media/hero-v2.jpg"} autoPlay muted loop playsInline preload="auto" />
       <div className="hero-shade" />
 
       <h1 className="wordmark" ref={word} aria-label="bianca">
