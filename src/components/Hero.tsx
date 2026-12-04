@@ -26,7 +26,7 @@ export default function Hero() {
   return (
     <section id="inicio" className="hero" ref={root}>
       <div className="hero-bg" />
-      <video className="hero-video" src="/media/hero.mp4" poster="/media/hero.jpg" autoPlay muted loop playsInline preload="auto" />
+      <video className="hero-video" src="/media/hero-v2.mp4" poster="/media/hero-v2.jpg" autoPlay muted loop playsInline preload="auto" />
       <div className="hero-shade" />
 
       <h1 className="wordmark" ref={word} aria-label="bianca">
