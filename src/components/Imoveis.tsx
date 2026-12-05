@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import BuscaImovel from "@/components/BuscaImovel/BuscaImovel"
 
 type Tipo = "Todos" | "Interiores" | "Exteriores"
 
@@ -23,6 +24,7 @@ export default function Imoveis() {
     <section id="imoveis" className="projetos">
       <h2 data-reveal>Imóveis em destaque</h2>
       <p className="sub" data-reveal>Ambientes de imóveis que apresento em Goiânia.</p>
+      <div style={{ margin: "0 0 32px" }}><BuscaImovel /></div>
       <div className="abas" role="tablist" data-reveal>
         {ABAS.map((a) => (
           <button key={a} role="tab" aria-selected={aba === a} className={aba === a ? "on" : ""} onClick={() => setAba(a)}>{a}</button>
